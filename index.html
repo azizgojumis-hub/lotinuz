@@ -35,98 +35,49 @@
       -webkit-font-smoothing: antialiased;
     }
     .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-    /* Header */
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 50;
-    }
+    header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
     header .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .logo { font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: -.3px; }
     .logo span { color: var(--accent); }
     header nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; font-weight: 500; }
     header nav a:hover { color: var(--accent); }
-
-    /* Hero */
     .hero { text-align: center; padding: 44px 0 12px; }
     .hero h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.5px; }
     .hero p { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0 auto; }
-
-    /* Ad slots */
-    .ad-slot {
-      display: flex; align-items: center; justify-content: center;
-      background: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 10px, #eef0f4 10px, #eef0f4 20px);
-      border: 1px dashed #cbd0da; border-radius: var(--radius);
-      color: #9aa1ad; font-size: 13px; font-weight: 600; letter-spacing: .4px;
-    }
+    .ad-slot { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 10px, #eef0f4 10px, #eef0f4 20px); border: 1px dashed #cbd0da; border-radius: var(--radius); color: #9aa1ad; font-size: 13px; font-weight: 600; letter-spacing: .4px; }
     .ad-top { min-height: 90px; margin: 20px auto 0; max-width: 970px; }
     .ad-inline { min-height: 120px; margin: 28px 0; }
-
-    /* Converter card */
-    .converter {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: 22px; margin-top: 26px;
-    }
+    .converter { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-top: 26px; }
     .direction-switch { display: flex; gap: 8px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
-    .dir-btn {
-      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line);
-      background: #f9fafb; color: var(--muted); font-weight: 600; font-size: 14px; cursor: pointer;
-      transition: all .15s;
-    }
+    .dir-btn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: #f9fafb; color: var(--muted); font-weight: 600; font-size: 14px; cursor: pointer; transition: all .15s; }
     .dir-btn:hover { border-color: var(--accent); color: var(--accent); }
     .dir-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .swap-btn {
-      margin-left: auto; width: 40px; height: 40px; border-radius: 10px;
-      border: 1px solid var(--line); background: #fff; color: var(--muted);
-      font-size: 18px; cursor: pointer; transition: all .15s;
-    }
+    .swap-btn { margin-left: auto; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 18px; cursor: pointer; transition: all .15s; }
     .swap-btn:hover { border-color: var(--accent); color: var(--accent); }
-
     .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
     .panel { display: flex; flex-direction: column; }
     .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
     .panel-head label { font-weight: 600; font-size: 14px; }
     .char-count { font-size: 12px; color: var(--muted); }
-    textarea {
-      width: 100%; min-height: 220px; resize: vertical;
-      padding: 14px; border: 1px solid var(--line); border-radius: 10px;
-      font-size: 16px; font-family: inherit; line-height: 1.5; background: #fcfcfd; color: var(--ink);
-      transition: border-color .15s, box-shadow .15s;
-    }
+    textarea { width: 100%; min-height: 220px; resize: vertical; padding: 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 16px; font-family: inherit; line-height: 1.5; background: #fcfcfd; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
     textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: #fff; }
     textarea[readonly] { background: var(--accent-soft); }
-
     .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-    .btn {
-      padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line);
-      background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer;
-      transition: all .15s;
-    }
+    .btn { padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; transition: all .15s; }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
     .hint { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
-
-    /* Content sections */
-    .content-section {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 26px; margin: 26px 0; box-shadow: var(--shadow);
-    }
+    .content-section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; margin: 26px 0; box-shadow: var(--shadow); }
     .content-section h2 { margin-top: 0; font-size: 22px; }
     .content-section h3 { font-size: 17px; margin-bottom: 6px; }
     .content-section p { color: #374151; }
     .faq-item { border-top: 1px solid var(--line); padding: 14px 0; }
     .faq-item:first-of-type { border-top: none; }
     .faq-item p { margin: 4px 0 0; }
-
-    /* Footer */
     footer { border-top: 1px solid var(--line); background: var(--card); margin-top: 40px; }
-    footer .container {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 22px 20px; flex-wrap: wrap; gap: 12px;
-    }
+    footer .container { display: flex; justify-content: space-between; align-items: center; padding: 22px 20px; flex-wrap: wrap; gap: 12px; }
     footer p { margin: 0; color: var(--muted); font-size: 14px; }
     footer nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
     footer nav a:hover { color: var(--accent); }
@@ -139,14 +90,12 @@
       <a href="/" class="logo">Lotin<span>Kirill</span></a>
       <nav>
         <a href="#converter">Konverter</a>
-        <a href="#about">Haqida</a>
+        <a href="about.html">Haqida</a>
         <a href="#faq">FAQ</a>
       </nav>
     </div>
   </header>
 
-  <!-- ═══ ВЕРХНИЙ РЕКЛАМНЫЙ БЛОК ═══
-       Сюда позже вставите код рекламной сети (Ezoic, PropellerAds, РСЯ и т.д.) -->
   <div class="ad-slot ad-top" aria-label="Reklama">
     <span>Reklama joyi (970×90)</span>
   </div>
@@ -190,7 +139,6 @@
       <p class="hint">Maslahat: matn kiritilganda avtomatik konvertatsiya ham ishlaydi.</p>
     </section>
 
-    <!-- ═══ РЕКЛАМНЫЙ БЛОК В КОНТЕНТЕ ═══ -->
     <div class="ad-slot ad-inline" aria-label="Reklama">
       <span>Reklama joyi (728×90 / responsive)</span>
     </div>
@@ -198,7 +146,7 @@
     <section id="about" class="content-section">
       <h2>Bu xizmat haqida</h2>
       <p>LotinKirill — o'zbek tilidagi matnlarni <strong>lotin</strong> va <strong>kirill</strong> alifbolari o'rtasida tez va bepul konvertatsiya qilish uchun mo'ljallangan onlayn vosita. Xizmat talabalar, o'qituvchilar, tarjimonlar, jurnalistlar va kundalik ishida o'zbek matnlari bilan shug'ullanadigan barcha foydalanuvchilar uchun foydalidir.</p>
-      <p>Konverter 1995-yilgi lotin alifbosi qoidalariga asoslangan. Matn kiritilganda natija avtomatik yangilanadi — hech qanday ro'yxatdan o'tish yoki dastur o'rnatish talab qilinmaydi. Barcha konvertatsiya sizning brauzeringizda amalga oshiriladi, ya'ni matningiz hech qayerga yuborilmaydi.</p>
+      <p>Konverter yangi lotin alifbosi qoidalariga (ş, ç, oʻ, gʻ) asoslangan. Matn kiritilganda natija avtomatik yangilanadi — hech qanday ro'yxatdan o'tish yoki dastur o'rnatish talab qilinmaydi. Barcha konvertatsiya sizning brauzeringizda amalga oshiriladi, ya'ni matningiz hech qayerga yuborilmaydi.</p>
     </section>
 
     <section id="faq" class="content-section">
@@ -216,10 +164,6 @@
         <h3>Matnim saqlanadimi?</h3>
         <p>Yo'q. Butun konvertatsiya sizning brauzeringizda bajariladi, matn serverga yuborilmaydi va saqlanmaydi.</p>
       </div>
-      <div class="faq-item">
-        <h3>Nega ba'zi so'zlar noto'g'ri chiqadi?</h3>
-        <p>O'zbek lotin alifbosida "yo", "yu", "ya" kabi harf birikmalari kontekstga qarab turlicha o'qiladi. Ba'zi o'zlashma so'zlar (masalan, "mayor") qo'lda tuzatishni talab qilishi mumkin.</p>
-      </div>
     </section>
 
   </main>
@@ -236,12 +180,6 @@
   </footer>
 
   <script>
-     <script>
-    /* ══════════════════════════════════════════════════════
-       TRANSLITERATSIYA DVIGATELI (YANGI ALIFBO BILAN)
-       ══════════════════════════════════════════════════════ */
-
-    // Yangi lotin alifbosi (ş, ç, ñ, oʻ, gʻ)
     const CYR_TO_LAT = {
       'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i',
       'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r',
@@ -266,21 +204,12 @@
 
     function cyrToLat(text) {
       let out = '';
-      let i = 0;
-      while (i < text.length) {
+      for (let i = 0; i < text.length; i++) {
         const ch = text[i];
-        const next = text[i + 1];
         const prev = i > 0 ? text[i - 1] : '';
         const prevIsLetter = /[а-яА-Яўқғҳ]/i.test(prev);
         const prevIsVowel = CYR_VOWELS.includes(prev);
         const wordStart = !prevIsLetter;
-
-        // нг -> ñ (yangi alifbo)
-        if (ch.toLowerCase() === 'н' && next && next.toLowerCase() === 'г') {
-          out += ch === 'Н' ? 'Ñ' : 'ñ';
-          i += 2;
-          continue;
-        }
 
         if (ch === 'е' || ch === 'Е') {
           const up = ch === 'Е';
@@ -295,7 +224,6 @@
         } else {
           out += CYR_TO_LAT[ch] || ch;
         }
-        i++;
       }
       return out;
     }
@@ -310,34 +238,28 @@
         const orig = text[i];
         const up = orig === orig.toUpperCase() && orig !== orig.toLowerCase();
 
-        // Yangi alifbo harflari (ñ, ş, ç, oʻ, gʻ)
-        if (rest.startsWith('ñ')) { out += up ? 'Нг' : 'нг'; i += 1; continue; }
         if (rest.startsWith('ş')) { out += up ? 'Ш' : 'ш'; i += 1; continue; }
         if (rest.startsWith('ç')) { out += up ? 'Ч' : 'ч'; i += 1; continue; }
-        if (rest.startsWith('ö')) { out += up ? 'Ў' : 'ў'; i += 1; continue; }
-        if (rest.startsWith('ğ')) { out += up ? 'Ғ' : 'ғ'; i += 1; continue; }
-
-        // Eskirgan yozuv shakllari (o', g', sh, ch) - qo'llab-quvvatlash uchun
-        if (rest.startsWith("o'") || rest.startsWith('oʻ') || rest.startsWith('o‘')) {
+        
+        if (rest.startsWith("o'") || rest.startsWith('oʻ') || rest.startsWith('o‘') || rest.startsWith('ö')) {
           out += up ? 'Ў' : 'ў';
-          i += rest.startsWith("o'") ? 2 : 1;
+          if (rest.startsWith('ö')) i += 1; else i += 2;
           continue;
         }
-        if (rest.startsWith("g'") || rest.startsWith('gʻ') || rest.startsWith('g‘')) {
+        if (rest.startsWith("g'") || rest.startsWith('gʻ') || rest.startsWith('g‘') || rest.startsWith('ğ')) {
           out += up ? 'Ғ' : 'ғ';
-          i += rest.startsWith("g'") ? 2 : 1;
+          if (rest.startsWith('ğ')) i += 1; else i += 2;
           continue;
         }
+
         if (rest.startsWith('sh')) { out += up ? 'Ш' : 'ш'; i += 2; continue; }
         if (rest.startsWith('ch')) { out += up ? 'Ч' : 'ч'; i += 2; continue; }
-        
         if (rest.startsWith('yo')) { out += up ? 'Ё' : 'ё'; i += 2; continue; }
         if (rest.startsWith('yu')) { out += up ? 'Ю' : 'ю'; i += 2; continue; }
         if (rest.startsWith('ya')) { out += up ? 'Я' : 'я'; i += 2; continue; }
         if (rest.startsWith('ye')) { out += up ? 'Е' : 'е'; i += 2; continue; }
         if (rest.startsWith('ts')) { out += up ? 'Ц' : 'ц'; i += 2; continue; }
 
-        // Tutuq belgisi
         if (orig === "'" || orig === 'ʻ' || orig === '’') { out += 'ъ'; i += 1; continue; }
 
         out += LAT_TO_CYR[orig] || orig;
@@ -346,9 +268,6 @@
       return out;
     }
 
-    /* ══════════════════════════════════════════════════════
-       UI LOGIKASI
-       ══════════════════════════════════════════════════════ */
     const inputText   = document.getElementById('inputText');
     const outputText  = document.getElementById('outputText');
     const inputCount  = document.getElementById('inputCount');
@@ -426,7 +345,6 @@
     }
 
     document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
   </script>
 </body>
 </html>
