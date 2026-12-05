@@ -236,20 +236,21 @@
   </footer>
 
   <script>
+     <script>
     /* ══════════════════════════════════════════════════════
-       TRANSLITERATSIYA DVIGATELI
-       Kirill → Lotin va Lotin → Kirill
+       TRANSLITERATSIYA DVIGATELI (YANGI ALIFBO BILAN)
        ══════════════════════════════════════════════════════ */
 
+    // Yangi lotin alifbosi (ş, ç, ñ, oʻ, gʻ)
     const CYR_TO_LAT = {
       'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i',
       'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r',
-      'с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh',
-      'ъ':"'",'ь':"'",'э':'e','ў':"o'",'қ':'q','ғ':"g'",'ҳ':'h',
+      'с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ç','ш':'ş',
+      'ъ':"'",'ь':"'",'э':'e','ў':"oʻ",'қ':'q','ғ':"gʻ",'ҳ':'h',
       'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Ж':'J','З':'Z','И':'I',
       'Й':'Y','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R',
-      'С':'S','Т':'T','У':'U','Ф':'F','Х':'X','Ц':'Ts','Ч':'Ch','Ш':'Sh',
-      'Ъ':"'",'Ь':"'",'Э':'E','Ў':"O'",'Қ':'Q','Ғ':"G'",'Ҳ':'H'
+      'С':'S','Т':'T','У':'U','Ф':'F','Х':'X','Ц':'Ts','Ч':'Ç','Ш':'Ş',
+      'Ъ':"'",'Ь':"'",'Э':'E','Ў':"Oʻ",'Қ':'Q','Ғ':"Gʻ",'Ҳ':'H'
     };
 
     const LAT_TO_CYR = {
@@ -265,12 +266,21 @@
 
     function cyrToLat(text) {
       let out = '';
-      for (let i = 0; i < text.length; i++) {
+      let i = 0;
+      while (i < text.length) {
         const ch = text[i];
+        const next = text[i + 1];
         const prev = i > 0 ? text[i - 1] : '';
         const prevIsLetter = /[а-яА-Яўқғҳ]/i.test(prev);
         const prevIsVowel = CYR_VOWELS.includes(prev);
         const wordStart = !prevIsLetter;
+
+        // нг -> ñ (yangi alifbo)
+        if (ch.toLowerCase() === 'н' && next && next.toLowerCase() === 'г') {
+          out += ch === 'Н' ? 'Ñ' : 'ñ';
+          i += 2;
+          continue;
+        }
 
         if (ch === 'е' || ch === 'Е') {
           const up = ch === 'Е';
@@ -285,6 +295,7 @@
         } else {
           out += CYR_TO_LAT[ch] || ch;
         }
+        i++;
       }
       return out;
     }
@@ -299,34 +310,36 @@
         const orig = text[i];
         const up = orig === orig.toUpperCase() && orig !== orig.toLowerCase();
 
-        // o' / oʻ / ö → ў
-        if (rest.startsWith("o'") || rest.startsWith('oʻ') || rest.startsWith('ö')) {
+        // Yangi alifbo harflari (ñ, ş, ç, oʻ, gʻ)
+        if (rest.startsWith('ñ')) { out += up ? 'Нг' : 'нг'; i += 1; continue; }
+        if (rest.startsWith('ş')) { out += up ? 'Ш' : 'ш'; i += 1; continue; }
+        if (rest.startsWith('ç')) { out += up ? 'Ч' : 'ч'; i += 1; continue; }
+        if (rest.startsWith('ö')) { out += up ? 'Ў' : 'ў'; i += 1; continue; }
+        if (rest.startsWith('ğ')) { out += up ? 'Ғ' : 'ғ'; i += 1; continue; }
+
+        // Eskirgan yozuv shakllari (o', g', sh, ch) - qo'llab-quvvatlash uchun
+        if (rest.startsWith("o'") || rest.startsWith('oʻ') || rest.startsWith('o‘')) {
           out += up ? 'Ў' : 'ў';
-          i += rest.startsWith('ö') ? 1 : 2;
+          i += rest.startsWith("o'") ? 2 : 1;
           continue;
         }
-        // g' / gʻ / ğ → ғ
-        if (rest.startsWith("g'") || rest.startsWith('gʻ') || rest.startsWith('ğ')) {
+        if (rest.startsWith("g'") || rest.startsWith('gʻ') || rest.startsWith('g‘')) {
           out += up ? 'Ғ' : 'ғ';
-          i += rest.startsWith('ğ') ? 1 : 2;
+          i += rest.startsWith("g'") ? 2 : 1;
           continue;
         }
-        // sh → ш
         if (rest.startsWith('sh')) { out += up ? 'Ш' : 'ш'; i += 2; continue; }
-        // ch → ч
         if (rest.startsWith('ch')) { out += up ? 'Ч' : 'ч'; i += 2; continue; }
-        // yo → ё, yu → ю, ya → я, ye → е
+        
         if (rest.startsWith('yo')) { out += up ? 'Ё' : 'ё'; i += 2; continue; }
         if (rest.startsWith('yu')) { out += up ? 'Ю' : 'ю'; i += 2; continue; }
         if (rest.startsWith('ya')) { out += up ? 'Я' : 'я'; i += 2; continue; }
         if (rest.startsWith('ye')) { out += up ? 'Е' : 'е'; i += 2; continue; }
-        // ts → ц
         if (rest.startsWith('ts')) { out += up ? 'Ц' : 'ц'; i += 2; continue; }
 
-        // tutuq belgisi: apostrof → ъ
+        // Tutuq belgisi
         if (orig === "'" || orig === 'ʻ' || orig === '’') { out += 'ъ'; i += 1; continue; }
 
-        // yakka harflar
         out += LAT_TO_CYR[orig] || orig;
         i += 1;
       }
@@ -336,7 +349,6 @@
     /* ══════════════════════════════════════════════════════
        UI LOGIKASI
        ══════════════════════════════════════════════════════ */
-
     const inputText   = document.getElementById('inputText');
     const outputText  = document.getElementById('outputText');
     const inputCount  = document.getElementById('inputCount');
@@ -414,6 +426,7 @@
     }
 
     document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
   </script>
 </body>
 </html>
