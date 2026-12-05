@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lotin ↔ Kirill Konverter — Onlayn Transliteratsiya</title>
-  <meta name="description" content="O'zbek matnini lotin va kirill alifbolari o'rtasida bepul onlayn konvertatsiya qiling. Yangi lotin alifbosi (ö, ğ, ş, ç) qo'llab-quvvatlanadi.">
-  <meta name="keywords" content="lotin kirill, transliteratsiya, uzbek converter, o'zbek alifbosi, yangi alifbo">
+  <meta name="description" content="Özbek matnini lotin va kirill alifbolari örtasida bepul onlayn konvertatsiya qiling. Yangi lotin alifbosi (ö, ğ, ş, ç) qöllab-quvvatlanadi.">
+  <meta name="keywords" content="lotin kirill, transliteratsiya, uzbek converter, özbek alifbosi, yangi alifbo">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://example.uz/">
   <meta property="og:title" content="Lotin ↔ Kirill Konverter">
-  <meta property="og:description" content="O'zbek matnini lotin va kirill alifbolari o'rtasida bepul konvertatsiya qiling.">
+  <meta property="og:description" content="Özbek matnini lotin va kirill alifbolari örtasida bepul konvertatsiya qiling.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -57,9 +57,13 @@
     .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
     .panel { display: flex; flex-direction: column; }
-    .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
     .panel-head label { font-weight: 600; font-size: 14px; }
+    .panel-tools { display: flex; align-items: center; gap: 12px; }
     .char-count { font-size: 12px; color: var(--muted); }
+    .icon-btn { background: none; border: none; color: var(--muted); cursor: pointer; padding: 2px; display: flex; align-items: center; justify-content: center; border-radius: 4px; transition: all .15s; }
+    .icon-btn:hover { color: var(--accent); background: var(--accent-soft); }
+    .icon-btn svg { width: 16px; height: 16px; }
     textarea { width: 100%; min-height: 220px; resize: vertical; padding: 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 16px; font-family: inherit; line-height: 1.5; background: #fcfcfd; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
     textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: #fff; }
     textarea[readonly] { background: var(--accent-soft); }
@@ -103,31 +107,42 @@
   <main class="container">
 
     <section class="hero">
-      <h1>O'zbek matnini lotin va kirill alifbolariga o'girish</h1>
-      <p>Bepul onlayn transliteratsiya xizmati. Yangi lotin alifbosi (ö, ğ, ş, ç) to'liq qo'llab-quvvatlanadi.</p>
+      <h1>Özbek matnini lotin va kirill alifbolariga ögirish</h1>
+      <p>Bepul onlayn transliteratsiya xizmati. Yangi lotin alifbosi (ö, ğ, ş, ç) töliq qöllab-quvvatlanadi.</p>
     </section>
 
     <section id="converter" class="converter">
       <div class="direction-switch">
         <button class="dir-btn active" data-dir="cyr2lat">Кирилл → Lotin</button>
         <button class="dir-btn" data-dir="lat2cyr">Lotin → Кирилл</button>
-        <button id="swapBtn" class="swap-btn" title="Yo'nalishni almashtirish">⇄</button>
+        <button id="swapBtn" class="swap-btn" title="Yönalishni almashtirish">⇄</button>
       </div>
 
       <div class="panels">
         <div class="panel">
           <div class="panel-head">
             <label for="inputText">Matn kiriting</label>
-            <span id="inputCount" class="char-count">0 belgi</span>
+            <div class="panel-tools">
+              <span id="inputCount" class="char-count">0 belgi</span>
+            </div>
           </div>
-          <textarea id="inputText" placeholder="Бу ерга кириллча матн киритинг..."></textarea>
+          <textarea id="inputText" placeholder="Bu yerga kirillcha matn kiriting..."></textarea>
         </div>
         <div class="panel">
           <div class="panel-head">
             <label for="outputText">Natija</label>
-            <span id="outputCount" class="char-count">0 belgi</span>
+            <div class="panel-tools">
+              <span id="outputCount" class="char-count">0 belgi</span>
+              <!-- Иконка копирования в блоке результата -->
+              <button id="copyIconBtn" class="icon-btn" title="Nusxalash">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
           </div>
-          <textarea id="outputText" readonly placeholder="Natija shu yerda paydo bo'ladi..."></textarea>
+          <textarea id="outputText" readonly placeholder="Natija shu yerda paydo böladi..."></textarea>
         </div>
       </div>
 
@@ -145,24 +160,24 @@
 
     <section id="about" class="content-section">
       <h2>Bu xizmat haqida</h2>
-      <p>LotinKirill — o'zbek tilidagi matnlarni <strong>lotin</strong> va <strong>kirill</strong> alifbolari o'rtasida tez va bepul konvertatsiya qilish uchun mo'ljallangan onlayn vosita. Xizmat talabalar, o'qituvchilar, tarjimonlar, jurnalistlar va kundalik ishida o'zbek matnlari bilan shug'ullanadigan barcha foydalanuvchilar uchun foydalidir.</p>
-      <p>Konverter 2026-yilda qabul qilingan yangi lotin alifbosi qoidalariga (ş, ç, ö, ğ) asoslangan. Matn kiritilganda natija avtomatik yangilanadi — hech qanday ro'yxatdan o'tish yoki dastur o'rnatish talab qilinmaydi. Barcha konvertatsiya sizning brauzeringizda amalga oshiriladi, ya'ni matningiz hech qayerga yuborilmaydi.</p>
+      <p>LotinKirill — özbek tilidagi matnlarni <strong>lotin</strong> va <strong>kirill</strong> alifbolari örtasida tez va bepul konvertatsiya qilish uchun möljallangan onlayn vosita. Xizmat talabalar, öqituvchilar, tarjimonlar, jurnalistlar va kundalik ishida özbek matnlari bilan shuğullanadigan barcha foydalanuvchilar uchun foydalidir.</p>
+      <p>Konverter 2026-yilda qabul qilingan yangi lotin alifbosi qoidalariga (ş, ç, ö, ğ) asoslangan. Matn kiritilganda natija avtomatik yangilanadi — hech qanday röyxatdan ötish yoki dastur örnatish talab qilinmaydi. Barcha konvertatsiya sizning brauzeringizda amalga oshiriladi, ya'ni matningiz hech qayerga yuborilmaydi.</p>
     </section>
 
     <section id="faq" class="content-section">
-      <h2>Ko'p so'raladigan savollar</h2>
+      <h2>Köp söraladigan savollar</h2>
 
       <div class="faq-item">
         <h3>Konvertatsiya qanday ishlaydi?</h3>
-        <p>Matnni chapdagi maydonga kiriting yoki joylashtiring — o'ngdagi maydonda natija avtomatik paydo bo'ladi. "Nusxalash" tugmasi bilan natijani buferga ko'chirib olishingiz mumkin.</p>
+        <p>Matnni chapdagi maydonga kiriting yoki joylashtiring — öngdagi maydonda natija avtomatik paydo böladi. "Nusxalash" tugmasi bilan natijani buferga köchirib olishingiz mumkin.</p>
       </div>
       <div class="faq-item">
         <h3>Yangi alifbo xususiyatlari qanday?</h3>
-        <p>Yangi alifboda ў harfi ö bilan, ғ harfi ğ bilan, ш harfi ş bilan, ч harfi ç bilan almashtirilgan. Ushbu konverter ikkala yo'nalishda ham to'g'ri ishlaydi.</p>
+        <p>Yangi alifboda ў harfi ö bilan, ғ harfi ğ bilan, ш harfi ş bilan, ч harfi ç bilan almashtirilgan. Ushbu konverter ikkala yönalishda ham tögri ishlaydi.</p>
       </div>
       <div class="faq-item">
         <h3>Matnim saqlanadimi?</h3>
-        <p>Yo'q. Butun konvertatsiya sizning brauzeringizda bajariladi, matn serverga yuborilmaydi va saqlanmaydi.</p>
+        <p>Yöq. Butun konvertatsiya sizning brauzeringizda bajariladi, matn serverga yuborilmaydi va saqlanmaydi.</p>
       </div>
     </section>
 
@@ -286,6 +301,7 @@
     const outputCount = document.getElementById('outputCount');
     const convertBtn  = document.getElementById('convertBtn');
     const copyBtn     = document.getElementById('copyBtn');
+    const copyIconBtn = document.getElementById('copyIconBtn');
     const clearBtn    = document.getElementById('clearBtn');
     const swapBtn     = document.getElementById('swapBtn');
     const dirBtns     = document.querySelectorAll('.dir-btn');
@@ -312,18 +328,30 @@
 
     convertBtn.addEventListener('click', convert);
 
-    copyBtn.addEventListener('click', async () => {
+    // Универсальная функция копирования для обеих кнопок
+    async function copyToClipboard() {
       if (!outputText.value) return;
       try {
         await navigator.clipboard.writeText(outputText.value);
+        
+        // Визуальный отклик для нижней кнопки
         const t = copyBtn.textContent;
         copyBtn.textContent = 'Nusxalandi ✓';
         setTimeout(() => copyBtn.textContent = t, 1500);
+
+        // Визуальный отклик для иконки (меняем на галочку)
+        const originalSvg = copyIconBtn.innerHTML;
+        copyIconBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        setTimeout(() => copyIconBtn.innerHTML = originalSvg, 1500);
+
       } catch {
         outputText.select();
         document.execCommand('copy');
       }
-    });
+    }
+
+    copyBtn.addEventListener('click', copyToClipboard);
+    copyIconBtn.addEventListener('click', copyToClipboard);
 
     clearBtn.addEventListener('click', () => {
       inputText.value = '';
@@ -352,7 +380,7 @@
     function updateDirectionUI() {
       dirBtns.forEach(b => b.classList.toggle('active', b.dataset.dir === direction));
       inputText.placeholder = direction === 'cyr2lat'
-        ? 'Бу ерга кириллча матн киритинг...'
+        ? 'Bu yerga kirillcha matn kiriting...'
         : "Bu yerga lotincha matn kiriting...";
     }
 
