@@ -3,14 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lotin ↔ Kirill Konverter — Onlayn Transliteratsiya</title>
-  <meta name="description" content="Özbek matnini lotin va kirill alifbolari örtasida bepul onlayn konvertatsiya qiling. Yangi lotin alifbosi (ö, ğ, ş, ç) qöllab-quvvatlanadi.">
-  <meta name="keywords" content="lotin kirill, transliteratsiya, uzbek converter, özbek alifbosi, yangi alifbo">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://example.uz/">
-  <meta property="og:title" content="Lotin ↔ Kirill Konverter">
-  <meta property="og:description" content="Özbek matnini lotin va kirill alifbolari örtasida bepul konvertatsiya qiling.">
-  <meta property="og:type" content="website">
+  <title>Lotin ↔ Kirill Konverter — Özbek va Qaraqalpaq tillari</title>
+  <meta name="description" content="Özbek va qaraqalpaq matnlarini lotin va kirill alifbolari örtasida bepul onlayn konvertatsiya qiling.">
   <style>
     :root {
       --bg: #f6f7fb;
@@ -44,16 +38,26 @@
     .hero { text-align: center; padding: 44px 0 12px; }
     .hero h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.5px; }
     .hero p { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0 auto; }
+    
     .ad-slot { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 10px, #eef0f4 10px, #eef0f4 20px); border: 1px dashed #cbd0da; border-radius: var(--radius); color: #9aa1ad; font-size: 13px; font-weight: 600; letter-spacing: .4px; }
     .ad-top { min-height: 90px; margin: 20px auto 0; max-width: 970px; }
     .ad-inline { min-height: 120px; margin: 28px 0; }
+    
     .converter { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-top: 26px; }
+    
+    /* Стили для переключателя языков */
+    .lang-switch { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+    .lang-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; background: #f9fafb; color: var(--muted); font-weight: 700; font-size: 15px; cursor: pointer; transition: all .15s; }
+    .lang-btn:hover { color: var(--accent); }
+    .lang-btn.active { background: var(--card); border-color: var(--line); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+
     .direction-switch { display: flex; gap: 8px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
     .dir-btn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: #f9fafb; color: var(--muted); font-weight: 600; font-size: 14px; cursor: pointer; transition: all .15s; }
     .dir-btn:hover { border-color: var(--accent); color: var(--accent); }
     .dir-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
     .swap-btn { margin-left: auto; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 18px; cursor: pointer; transition: all .15s; }
     .swap-btn:hover { border-color: var(--accent); color: var(--accent); }
+    
     .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
     .panel { display: flex; flex-direction: column; }
@@ -64,15 +68,18 @@
     .icon-btn { background: none; border: none; color: var(--muted); cursor: pointer; padding: 2px; display: flex; align-items: center; justify-content: center; border-radius: 4px; transition: all .15s; }
     .icon-btn:hover { color: var(--accent); background: var(--accent-soft); }
     .icon-btn svg { width: 16px; height: 16px; }
+    
     textarea { width: 100%; min-height: 220px; resize: vertical; padding: 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 16px; font-family: inherit; line-height: 1.5; background: #fcfcfd; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
     textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: #fff; }
     textarea[readonly] { background: var(--accent-soft); }
+    
     .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
     .btn { padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; transition: all .15s; }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
     .hint { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+    
     .content-section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; margin: 26px 0; box-shadow: var(--shadow); }
     .content-section h2 { margin-top: 0; font-size: 22px; }
     .content-section h3 { font-size: 17px; margin-bottom: 6px; }
@@ -80,6 +87,7 @@
     .faq-item { border-top: 1px solid var(--line); padding: 14px 0; }
     .faq-item:first-of-type { border-top: none; }
     .faq-item p { margin: 4px 0 0; }
+    
     footer { border-top: 1px solid var(--line); background: var(--card); margin-top: 40px; }
     footer .container { display: flex; justify-content: space-between; align-items: center; padding: 22px 20px; flex-wrap: wrap; gap: 12px; }
     footer p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -91,7 +99,6 @@
 
   <header>
     <div class="container">
-      <!-- ИСПРАВЛЕНО: href теперь ведет на index.html, а не на корень домена -->
       <a href="index.html" class="logo">Lotin<span>Kirill</span></a>
       <nav>
         <a href="#converter">Konverter</a>
@@ -108,34 +115,40 @@
   <main class="container">
 
     <section class="hero">
-      <h1>Özbek matnini lotin va kirill alifbolariga ögirish</h1>
-      <p>Bepul onlayn transliteratsiya xizmati. Yangi lotin alifbosi (ö, ğ, ş, ç) töliq qöllab-quvvatlanadi.</p>
+      <h1>Özbek hám Qaraqalpaq matnlerin özgertiw</h1>
+      <p>Bepul onlayn transliteratsiya xizmeti. Tildegi tillerdi saylań hám matindi kirgiziń.</p>
     </section>
 
     <section id="converter" class="converter">
+      
+      <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ -->
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="uz">O'zbekcha</button>
+        <button class="lang-btn" data-lang="kaa">Qaraqalpaqsha</button>
+      </div>
+
       <div class="direction-switch">
         <button class="dir-btn active" data-dir="cyr2lat">Кирилл → Lotin</button>
         <button class="dir-btn" data-dir="lat2cyr">Lotin → Кирилл</button>
-        <button id="swapBtn" class="swap-btn" title="Yönalishni almashtirish">⇄</button>
+        <button id="swapBtn" class="swap-btn" title="Yönelishti almastırıw">⇄</button>
       </div>
 
       <div class="panels">
         <div class="panel">
           <div class="panel-head">
-            <label for="inputText">Matn kiriting</label>
+            <label for="inputText" id="inputLabel">Matn kiriting</label>
             <div class="panel-tools">
               <span id="inputCount" class="char-count">0 belgi</span>
             </div>
           </div>
-          <textarea id="inputText" placeholder="Bu yerga kirillcha matn kiriting..."></textarea>
+          <textarea id="inputText" placeholder="Bu yerge kirillsha matn kiritiń..."></textarea>
         </div>
         <div class="panel">
           <div class="panel-head">
             <label for="outputText">Natija</label>
             <div class="panel-tools">
               <span id="outputCount" class="char-count">0 belgi</span>
-              <!-- Иконка копирования в блоке результата -->
-              <button id="copyIconBtn" class="icon-btn" title="Nusxalash">
+              <button id="copyIconBtn" class="icon-btn" title="Köshirip alıw">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -143,16 +156,16 @@
               </button>
             </div>
           </div>
-          <textarea id="outputText" readonly placeholder="Natija shu yerda paydo böladi..."></textarea>
+          <textarea id="outputText" readonly placeholder="Natija usı jerde payda boladı..."></textarea>
         </div>
       </div>
 
       <div class="actions">
-        <button id="convertBtn" class="btn btn-primary">Konvertatsiya qilish</button>
-        <button id="copyBtn" class="btn">Nusxalash</button>
-        <button id="clearBtn" class="btn">Tozalash</button>
+        <button id="convertBtn" class="btn btn-primary">Konvertatsiya qılıw</button>
+        <button id="copyBtn" class="btn">Köshirip alıw</button>
+        <button id="clearBtn" class="btn">Tazalaw</button>
       </div>
-      <p class="hint">Maslahat: matn kiritilganda avtomatik konvertatsiya ham ishlaydi.</p>
+      <p class="hint">Másláhát: matn kiritilgende avtomatik konvertatsiya da isleydi.</p>
     </section>
 
     <div class="ad-slot ad-inline" aria-label="Reklama">
@@ -160,25 +173,25 @@
     </div>
 
     <section id="about" class="content-section">
-      <h2>Bu xizmat haqida</h2>
-      <p>LotinKirill — özbek tilidagi matnlarni <strong>lotin</strong> va <strong>kirill</strong> alifbolari örtasida tez va bepul konvertatsiya qilish uchun möljallangan onlayn vosita. Xizmat talabalar, öqituvchilar, tarjimonlar, jurnalistlar va kundalik ishida özbek matnlari bilan shuğullanadigan barcha foydalanuvchilar uchun foydalidir.</p>
-      <p>Konverter 2026-yilda qabul qilingan yangi lotin alifbosi qoidalariga (ş, ç, ö, ğ) asoslangan. Matn kiritilganda natija avtomatik yangilanadi — hech qanday röyxatdan ötish yoki dastur örnatish talab qilinmaydi. Barcha konvertatsiya sizning brauzeringizda amalga oshiriladi, ya'ni matningiz hech qayerga yuborilmaydi.</p>
+      <h2>Xizmet haqqında</h2>
+      <p>Bul platforma <strong>özbek</strong> hám <strong>qaraqalpaq</strong> tillerindegi matinlerdi lotin hám kirill alifboları arasında tez hám biypul konvertatsiya qılıw ushın jaratılǵan. Xizmet studentler, oqıtıwshılar, awdarmashılar hám kündelikli jumısında bul tiller menen islesetuǵın barlıq paydalanıwshılar ushın paydalı.</p>
+      <p>Konverter 2016-jılda qabıl etilgen jańa qaraqalpaq latın alifbosı qaǵıydalarına (á, ó, ú, ǵ, ń) hám özbek alifbosına (ö, ğ, ş, ç) tiykarlanǵan. Barlıq konvertatsiya sizdiń brauzerińizde ámelge asırıladı.</p>
     </section>
 
     <section id="faq" class="content-section">
-      <h2>Köp söraladigan savollar</h2>
+      <h2>Kóp beriletuǵın sorawlar</h2>
 
       <div class="faq-item">
-        <h3>Konvertatsiya qanday ishlaydi?</h3>
-        <p>Matnni chapdagi maydonga kiriting yoki joylashtiring — öngdagi maydonda natija avtomatik paydo böladi. "Nusxalash" tugmasi bilan natijani buferga köchirib olishingiz mumkin.</p>
+        <h3>Konvertatsiya qanday isleydi?</h3>
+        <p>Joqarıda tildi (Özbek yamasa Qaraqalpaq) hám baǵıttı saylań, soń matindi kiritiń. Natija avtomatik túrde óń tárepте payda boladı.</p>
       </div>
       <div class="faq-item">
-        <h3>Yangi alifbo xususiyatlari qanday?</h3>
-        <p>Yangi alifboda ў harfi ö bilan, ғ harfi ğ bilan, ш harfi ş bilan, ч harfi ç bilan almashtirilgan. Ushbu konverter ikkala yönalishda ham tögri ishlaydi.</p>
+        <h3>Jańa alifbolardaǵı ózgeshelikler qanday?</h3>
+        <p>Qaraqalpaq tilinde <b>ў</b> háribi <b>w</b> menen, <b>ғ</b> háribi <b>ǵ</b> menen almastırılǵan. Ózbek tilinde bolsa <b>ў</b> - <b>ö</b>, <b>ғ</b> - <b>ğ</b>. Konverter bul ayırmashılıqlardı avtomatik esaplastıradı.</p>
       </div>
       <div class="faq-item">
-        <h3>Matnim saqlanadimi?</h3>
-        <p>Yöq. Butun konvertatsiya sizning brauzeringizda bajariladi, matn serverga yuborilmaydi va saqlanmaydi.</p>
+        <h3>Matnim saqlanadı ma?</h3>
+        <p>Yaq, barlıq konvertatsiya sizdiń brauzerińizde orınlanadı, matin serverge jiberilmeydi hám saqlanbaydı.</p>
       </div>
     </section>
 
@@ -186,7 +199,7 @@
 
   <footer>
     <div class="container">
-      <p>© <span id="year"></span> LotinKirill. Barcha huquqlar himoyalangan.</p>
+      <p>© <span id="year"></span> LotinKirill. Barlıq huqıqlar qorǵalǵan.</p>
       <nav>
         <a href="about.html">Haqida</a>
         <a href="contact.html">Aloqa</a>
@@ -197,10 +210,11 @@
 
   <script>
     /* ══════════════════════════════════════════════════════
-       TRANSLITERATSIYA DVIGATELI (2026 YANGI ALIFBOSI)
+       TRANSLITERATSIYA DVIGATELI (O'ZBEK VA QARAQALPAQ)
        ══════════════════════════════════════════════════════ */
 
-    const CYR_TO_LAT = {
+    // 1. СЛОВАРИ ДЛЯ УЗБЕКСКОГО (UZ)
+    const UZ_CYR_TO_LAT = {
       'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i',
       'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r',
       'с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ç','ш':'ş',
@@ -211,7 +225,21 @@
       'Ъ':"'",'Ь':"'",'Э':'E','Ў':"Ö",'Қ':'Q','Ғ':"Ğ",'Ҳ':'H'
     };
 
-    const LAT_TO_CYR = {
+    // 2. СЛОВАРИ ДЛЯ КАРАКАЛПАКСКОГО (KAA)
+    const KAA_CYR_TO_LAT = {
+      'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i',
+      'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r',
+      'с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh',
+      'ъ':"'",'ь':"'",'э':'e','ў':"w",'қ':'q','ғ':"ǵ",'ҳ':'h','ң':'ń',
+      'ә':'á','ө':'ó','ү':'ú','ы':'ı',
+      'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Ж':'J','З':'Z','И':'I',
+      'Й':'Y','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R',
+      'С':'S','Т':'T','У':'U','Ф':'F','Х':'X','Ц':'Ts','Ч':'Ch','Ш':'Sh',
+      'Ъ':"'",'Ь':"'",'Э':'E','Ў':"W",'Қ':'Q','Ғ':"Ǵ",'Ҳ':'H','Ң':'Ń',
+      'Ә':'Á','Ө':'Ó','Ү':'Ú','Ы':'I'
+    };
+
+    const LAT_TO_CYR_BASE = {
       'a':'а','b':'б','v':'в','g':'г','d':'д','z':'з','j':'ж','i':'и',
       'y':'й','k':'к','l':'л','m':'м','n':'н','o':'о','p':'п','r':'р',
       's':'с','t':'т','u':'у','f':'ф','x':'х','q':'қ','h':'ҳ',
@@ -220,15 +248,18 @@
       'S':'С','T':'Т','U':'У','F':'Ф','X':'Х','Q':'Қ','H':'Ҳ'
     };
 
-    const CYR_VOWELS = 'аеёиоуэюяўАЕЁИОУЭЮЯЎ';
+    let currentLang = 'uz'; // 'uz' или 'kaa'
+    let direction = 'cyr2lat';
 
+    // Универсальная конвертация Кириллица -> Латиница
     function cyrToLat(text) {
+      let dict = currentLang === 'uz' ? UZ_CYR_TO_LAT : KAA_CYR_TO_LAT;
       let out = '';
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
         const prev = i > 0 ? text[i - 1] : '';
-        const prevIsLetter = /[а-яА-Яўқғҳ]/i.test(prev);
-        const prevIsVowel = CYR_VOWELS.includes(prev);
+        const prevIsLetter = /[а-яА-Яўқғҳңәөүы]/i.test(prev);
+        const prevIsVowel = 'аеёиоуэюяўАЕЁИОУЭЮЯЎәөү'.includes(prev);
         const wordStart = !prevIsLetter;
 
         if (ch === 'е' || ch === 'Е') {
@@ -242,12 +273,13 @@
         } else if (ch === 'я' || ch === 'Я') {
           out += ch === 'Я' ? 'Ya' : 'ya';
         } else {
-          out += CYR_TO_LAT[ch] || ch;
+          out += dict[ch] || ch;
         }
       }
       return out;
     }
 
+    // Универсальная конвертация Латиница -> Кириллица
     function latToCyr(text) {
       let out = '';
       let i = 0;
@@ -258,36 +290,34 @@
         const orig = text[i];
         const up = orig === orig.toUpperCase() && orig !== orig.toLowerCase();
 
-        // Yangi alifbo harflari
-        if (rest.startsWith('ş')) { out += up ? 'Ш' : 'ш'; i += 1; continue; }
-        if (rest.startsWith('ç')) { out += up ? 'Ч' : 'ч'; i += 1; continue; }
-        if (rest.startsWith('ö')) { out += up ? 'Ў' : 'ў'; i += 1; continue; }
-        if (rest.startsWith('ğ')) { out += up ? 'Ғ' : 'ғ'; i += 1; continue; }
+        // Буквы с диакритикой (ОБЩИЕ)
+        if (rest.startsWith('ş') && currentLang === 'uz') { out += up ? 'Ш' : 'ш'; i += 1; continue; }
+        if (rest.startsWith('ç') && currentLang === 'uz') { out += up ? 'Ч' : 'ч'; i += 1; continue; }
+        if (rest.startsWith('ö') && currentLang === 'uz') { out += up ? 'Ў' : 'ў'; i += 1; continue; }
+        if (rest.startsWith('ğ') && currentLang === 'uz') { out += up ? 'Ғ' : 'ғ'; i += 1; continue; }
+        
+        // Буквы с диакритикой (КАРАКАЛПАКСКИЕ)
+        if (rest.startsWith('á') && currentLang === 'kaa') { out += up ? 'Ә' : 'ә'; i += 1; continue; }
+        if (rest.startsWith('ó') && currentLang === 'kaa') { out += up ? 'Ө' : 'ө'; i += 1; continue; }
+        if (rest.startsWith('ú') && currentLang === 'kaa') { out += up ? 'Ү' : 'ү'; i += 1; continue; }
+        if (rest.startsWith('ǵ') && currentLang === 'kaa') { out += up ? 'Ғ' : 'ғ'; i += 1; continue; }
+        if (rest.startsWith('ń') && currentLang === 'kaa') { out += up ? 'Ң' : 'ң'; i += 1; continue; }
+        if (rest.startsWith('ı') && currentLang === 'kaa') { out += up ? 'Ы' : 'ы'; i += 1; continue; }
+        if (rest.startsWith('w') && currentLang === 'kaa') { out += up ? 'Ў' : 'ў'; i += 1; continue; }
 
-        // Eski alifbo bilan moslik (o', g', sh, ch)
-        if (rest.startsWith("o'") || rest.startsWith('oʻ') || rest.startsWith('o‘')) {
-          out += up ? 'Ў' : 'ў';
-          i += rest.startsWith("o'") ? 2 : 1;
-          continue;
-        }
-        if (rest.startsWith("g'") || rest.startsWith('gʻ') || rest.startsWith('g‘')) {
-          out += up ? 'Ғ' : 'ғ';
-          i += rest.startsWith("g'") ? 2 : 1;
-          continue;
-        }
+        // Сочетания букв (ОБЩИЕ)
         if (rest.startsWith('sh')) { out += up ? 'Ш' : 'ш'; i += 2; continue; }
         if (rest.startsWith('ch')) { out += up ? 'Ч' : 'ч'; i += 2; continue; }
-        
         if (rest.startsWith('yo')) { out += up ? 'Ё' : 'ё'; i += 2; continue; }
         if (rest.startsWith('yu')) { out += up ? 'Ю' : 'ю'; i += 2; continue; }
         if (rest.startsWith('ya')) { out += up ? 'Я' : 'я'; i += 2; continue; }
         if (rest.startsWith('ye')) { out += up ? 'Е' : 'е'; i += 2; continue; }
         if (rest.startsWith('ts')) { out += up ? 'Ц' : 'ц'; i += 2; continue; }
 
-        // Tutuq belgisi
+        // Апостроф -> ъ
         if (orig === "'" || orig === 'ʻ' || orig === '’') { out += 'ъ'; i += 1; continue; }
 
-        out += LAT_TO_CYR[orig] || orig;
+        out += LAT_TO_CYR_BASE[orig] || orig;
         i += 1;
       }
       return out;
@@ -306,8 +336,7 @@
     const clearBtn    = document.getElementById('clearBtn');
     const swapBtn     = document.getElementById('swapBtn');
     const dirBtns     = document.querySelectorAll('.dir-btn');
-
-    let direction = 'cyr2lat';
+    const langBtns    = document.querySelectorAll('.lang-btn');
 
     function convert() {
       const text = inputText.value;
@@ -329,22 +358,17 @@
 
     convertBtn.addEventListener('click', convert);
 
-    // Универсальная функция копирования для обеих кнопок
     async function copyToClipboard() {
       if (!outputText.value) return;
       try {
         await navigator.clipboard.writeText(outputText.value);
-        
-        // Визуальный отклик для нижней кнопки
         const t = copyBtn.textContent;
-        copyBtn.textContent = 'Nusxalandi ✓';
+        copyBtn.textContent = 'Köshirildi ✓';
         setTimeout(() => copyBtn.textContent = t, 1500);
 
-        // Визуальный отклик для иконки (меняем на галочку)
         const originalSvg = copyIconBtn.innerHTML;
         copyIconBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
         setTimeout(() => copyIconBtn.innerHTML = originalSvg, 1500);
-
       } catch {
         outputText.select();
         document.execCommand('copy');
@@ -366,23 +390,35 @@
       inputText.value = b;
       outputText.value = a;
       direction = direction === 'cyr2lat' ? 'lat2cyr' : 'cyr2lat';
-      updateDirectionUI();
+      updateUI();
       convert();
     });
 
     dirBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         direction = btn.dataset.dir;
-        updateDirectionUI();
+        updateUI();
         convert();
       });
     });
 
-    function updateDirectionUI() {
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        updateUI();
+        convert();
+      });
+    });
+
+    function updateUI() {
+      // Обновляем активные кнопки
       dirBtns.forEach(b => b.classList.toggle('active', b.dataset.dir === direction));
+      langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+
+      // Меняем подсказки в зависимости от направления
       inputText.placeholder = direction === 'cyr2lat'
-        ? 'Bu yerga kirillcha matn kiriting...'
-        : "Bu yerga lotincha matn kiriting...";
+        ? 'Bu yerge kirillsha matn kiritiń...'
+        : "Bu yerge latınsha matn kiritiń...";
     }
 
     document.getElementById('year').textContent = new Date().getFullYear();
