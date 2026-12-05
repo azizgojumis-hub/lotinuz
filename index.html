@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lotin ↔ Kirill Konverter — Onlayn Transliteratsiya</title>
-  <meta name="description" content="O'zbek matnini lotin va kirill alifbolari o'rtasida bepul onlayn konvertatsiya qiling. Tez, aniq va oson. Kirillcha matnni lotinchaga yoki lotinchasini kirillchaga o'giring.">
-  <meta name="keywords" content="lotin kirill, transliteratsiya, uzbek converter, o'zbek alifbosi, kirill lotin">
+  <meta name="description" content="O'zbek matnini lotin va kirill alifbolari o'rtasida bepul onlayn konvertatsiya qiling. Yangi lotin alifbosi (ö, ğ, ş, ç) qo'llab-quvvatlanadi.">
+  <meta name="keywords" content="lotin kirill, transliteratsiya, uzbek converter, o'zbek alifbosi, yangi alifbo">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://example.uz/">
   <meta property="og:title" content="Lotin ↔ Kirill Konverter">
@@ -104,7 +104,7 @@
 
     <section class="hero">
       <h1>O'zbek matnini lotin va kirill alifbolariga o'girish</h1>
-      <p>Bepul onlayn transliteratsiya xizmati. Matningizni kiriting yoki joylashtiring — natija bir zumda tayyor.</p>
+      <p>Bepul onlayn transliteratsiya xizmati. Yangi lotin alifbosi (ö, ğ, ş, ç) to'liq qo'llab-quvvatlanadi.</p>
     </section>
 
     <section id="converter" class="converter">
@@ -146,7 +146,7 @@
     <section id="about" class="content-section">
       <h2>Bu xizmat haqida</h2>
       <p>LotinKirill — o'zbek tilidagi matnlarni <strong>lotin</strong> va <strong>kirill</strong> alifbolari o'rtasida tez va bepul konvertatsiya qilish uchun mo'ljallangan onlayn vosita. Xizmat talabalar, o'qituvchilar, tarjimonlar, jurnalistlar va kundalik ishida o'zbek matnlari bilan shug'ullanadigan barcha foydalanuvchilar uchun foydalidir.</p>
-      <p>Konverter yangi lotin alifbosi qoidalariga (ş, ç, oʻ, gʻ) asoslangan. Matn kiritilganda natija avtomatik yangilanadi — hech qanday ro'yxatdan o'tish yoki dastur o'rnatish talab qilinmaydi. Barcha konvertatsiya sizning brauzeringizda amalga oshiriladi, ya'ni matningiz hech qayerga yuborilmaydi.</p>
+      <p>Konverter 2026-yilda qabul qilingan yangi lotin alifbosi qoidalariga (ş, ç, ö, ğ) asoslangan. Matn kiritilganda natija avtomatik yangilanadi — hech qanday ro'yxatdan o'tish yoki dastur o'rnatish talab qilinmaydi. Barcha konvertatsiya sizning brauzeringizda amalga oshiriladi, ya'ni matningiz hech qayerga yuborilmaydi.</p>
     </section>
 
     <section id="faq" class="content-section">
@@ -157,8 +157,8 @@
         <p>Matnni chapdagi maydonga kiriting yoki joylashtiring — o'ngdagi maydonda natija avtomatik paydo bo'ladi. "Nusxalash" tugmasi bilan natijani buferga ko'chirib olishingiz mumkin.</p>
       </div>
       <div class="faq-item">
-        <h3>Xizmat pullikmi?</h3>
-        <p>Yo'q, xizmat mutlaqo bepul. Sayt reklama hisobidan qo'llab-quvvatlanadi.</p>
+        <h3>Yangi alifbo xususiyatlari qanday?</h3>
+        <p>Yangi alifboda ў harfi ö bilan, ғ harfi ğ bilan, ш harfi ş bilan, ч harfi ç bilan almashtirilgan. Ushbu konverter ikkala yo'nalishda ham to'g'ri ishlaydi.</p>
       </div>
       <div class="faq-item">
         <h3>Matnim saqlanadimi?</h3>
@@ -180,15 +180,19 @@
   </footer>
 
   <script>
+    /* ══════════════════════════════════════════════════════
+       TRANSLITERATSIYA DVIGATELI (2026 YANGI ALIFBOSI)
+       ══════════════════════════════════════════════════════ */
+
     const CYR_TO_LAT = {
       'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i',
       'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r',
       'с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ç','ш':'ş',
-      'ъ':"'",'ь':"'",'э':'e','ў':"oʻ",'қ':'q','ғ':"gʻ",'ҳ':'h',
+      'ъ':"'",'ь':"'",'э':'e','ў':"ö",'қ':'q','ғ':"ğ",'ҳ':'h',
       'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Ж':'J','З':'Z','И':'I',
       'Й':'Y','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R',
       'С':'S','Т':'T','У':'U','Ф':'F','Х':'X','Ц':'Ts','Ч':'Ç','Ш':'Ş',
-      'Ъ':"'",'Ь':"'",'Э':'E','Ў':"Oʻ",'Қ':'Q','Ғ':"Gʻ",'Ҳ':'H'
+      'Ъ':"'",'Ь':"'",'Э':'E','Ў':"Ö",'Қ':'Q','Ғ':"Ğ",'Ҳ':'H'
     };
 
     const LAT_TO_CYR = {
@@ -238,28 +242,33 @@
         const orig = text[i];
         const up = orig === orig.toUpperCase() && orig !== orig.toLowerCase();
 
+        // Yangi alifbo harflari
         if (rest.startsWith('ş')) { out += up ? 'Ш' : 'ш'; i += 1; continue; }
         if (rest.startsWith('ç')) { out += up ? 'Ч' : 'ч'; i += 1; continue; }
-        
-        if (rest.startsWith("o'") || rest.startsWith('oʻ') || rest.startsWith('o‘') || rest.startsWith('ö')) {
-          out += up ? 'Ў' : 'ў';
-          if (rest.startsWith('ö')) i += 1; else i += 2;
-          continue;
-        }
-        if (rest.startsWith("g'") || rest.startsWith('gʻ') || rest.startsWith('g‘') || rest.startsWith('ğ')) {
-          out += up ? 'Ғ' : 'ғ';
-          if (rest.startsWith('ğ')) i += 1; else i += 2;
-          continue;
-        }
+        if (rest.startsWith('ö')) { out += up ? 'Ў' : 'ў'; i += 1; continue; }
+        if (rest.startsWith('ğ')) { out += up ? 'Ғ' : 'ғ'; i += 1; continue; }
 
+        // Eski alifbo bilan moslik (o', g', sh, ch)
+        if (rest.startsWith("o'") || rest.startsWith('oʻ') || rest.startsWith('o‘')) {
+          out += up ? 'Ў' : 'ў';
+          i += rest.startsWith("o'") ? 2 : 1;
+          continue;
+        }
+        if (rest.startsWith("g'") || rest.startsWith('gʻ') || rest.startsWith('g‘')) {
+          out += up ? 'Ғ' : 'ғ';
+          i += rest.startsWith("g'") ? 2 : 1;
+          continue;
+        }
         if (rest.startsWith('sh')) { out += up ? 'Ш' : 'ш'; i += 2; continue; }
         if (rest.startsWith('ch')) { out += up ? 'Ч' : 'ч'; i += 2; continue; }
+        
         if (rest.startsWith('yo')) { out += up ? 'Ё' : 'ё'; i += 2; continue; }
         if (rest.startsWith('yu')) { out += up ? 'Ю' : 'ю'; i += 2; continue; }
         if (rest.startsWith('ya')) { out += up ? 'Я' : 'я'; i += 2; continue; }
         if (rest.startsWith('ye')) { out += up ? 'Е' : 'е'; i += 2; continue; }
         if (rest.startsWith('ts')) { out += up ? 'Ц' : 'ц'; i += 2; continue; }
 
+        // Tutuq belgisi
         if (orig === "'" || orig === 'ʻ' || orig === '’') { out += 'ъ'; i += 1; continue; }
 
         out += LAT_TO_CYR[orig] || orig;
@@ -268,6 +277,9 @@
       return out;
     }
 
+    /* ══════════════════════════════════════════════════════
+       UI LOGIKASI
+       ══════════════════════════════════════════════════════ */
     const inputText   = document.getElementById('inputText');
     const outputText  = document.getElementById('outputText');
     const inputCount  = document.getElementById('inputCount');
