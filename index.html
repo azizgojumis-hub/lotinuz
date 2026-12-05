@@ -45,7 +45,6 @@
     
     .converter { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-top: 26px; }
     
-    /* Стили для переключателя языков */
     .lang-switch { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
     .lang-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; background: #f9fafb; color: var(--muted); font-weight: 700; font-size: 15px; cursor: pointer; transition: all .15s; }
     .lang-btn:hover { color: var(--accent); }
@@ -121,7 +120,6 @@
 
     <section id="converter" class="converter">
       
-      <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ -->
       <div class="lang-switch">
         <button class="lang-btn active" data-lang="uz">O'zbekcha</button>
         <button class="lang-btn" data-lang="kaa">Qaraqalpaqsha</button>
@@ -213,7 +211,6 @@
        TRANSLITERATSIYA DVIGATELI (O'ZBEK VA QARAQALPAQ)
        ══════════════════════════════════════════════════════ */
 
-    // 1. СЛОВАРИ ДЛЯ УЗБЕКСКОГО (UZ)
     const UZ_CYR_TO_LAT = {
       'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i',
       'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r',
@@ -225,18 +222,17 @@
       'Ъ':"'",'Ь':"'",'Э':'E','Ў':"Ö",'Қ':'Q','Ғ':"Ğ",'Ҳ':'H'
     };
 
-    // 2. СЛОВАРИ ДЛЯ КАРАКАЛПАКСКОГО (KAA)
     const KAA_CYR_TO_LAT = {
       'а':'a','б':'b','в':'v','г':'g','д':'d','ж':'j','з':'z','и':'i',
       'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r',
-      'с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh',
+      'с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh','щ':'shch',
       'ъ':"'",'ь':"'",'э':'e','ў':"w",'қ':'q','ғ':"ǵ",'ҳ':'h','ң':'ń',
       'ә':'á','ө':'ó','ү':'ú','ы':'ı',
       'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Ж':'J','З':'Z','И':'I',
       'Й':'Y','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R',
-      'С':'S','Т':'T','У':'U','Ф':'F','Х':'X','Ц':'Ts','Ч':'Ch','Ш':'Sh',
+      'С':'S','Т':'T','У':'U','Ф':'F','Х':'X','Ц':'Ts','Ч':'Ch','Ш':'Sh','Щ':'Shch',
       'Ъ':"'",'Ь':"'",'Э':'E','Ў':"W",'Қ':'Q','Ғ':"Ǵ",'Ҳ':'H','Ң':'Ń',
-      'Ә':'Á','Ө':'Ó','Ү':'Ú','Ы':'I'
+      'Ә':'Á','Ө':'Ó','Ү':'Ú','Ы':'Í'
     };
 
     const LAT_TO_CYR_BASE = {
@@ -251,7 +247,6 @@
     let currentLang = 'uz'; // 'uz' или 'kaa'
     let direction = 'cyr2lat';
 
-    // Универсальная конвертация Кириллица -> Латиница
     function cyrToLat(text) {
       let dict = currentLang === 'uz' ? UZ_CYR_TO_LAT : KAA_CYR_TO_LAT;
       let out = '';
@@ -279,7 +274,6 @@
       return out;
     }
 
-    // Универсальная конвертация Латиница -> Кириллица
     function latToCyr(text) {
       let out = '';
       let i = 0;
@@ -290,13 +284,11 @@
         const orig = text[i];
         const up = orig === orig.toUpperCase() && orig !== orig.toLowerCase();
 
-        // Буквы с диакритикой (ОБЩИЕ)
         if (rest.startsWith('ş') && currentLang === 'uz') { out += up ? 'Ш' : 'ш'; i += 1; continue; }
         if (rest.startsWith('ç') && currentLang === 'uz') { out += up ? 'Ч' : 'ч'; i += 1; continue; }
         if (rest.startsWith('ö') && currentLang === 'uz') { out += up ? 'Ў' : 'ў'; i += 1; continue; }
         if (rest.startsWith('ğ') && currentLang === 'uz') { out += up ? 'Ғ' : 'ғ'; i += 1; continue; }
         
-        // Буквы с диакритикой (КАРАКАЛПАКСКИЕ)
         if (rest.startsWith('á') && currentLang === 'kaa') { out += up ? 'Ә' : 'ә'; i += 1; continue; }
         if (rest.startsWith('ó') && currentLang === 'kaa') { out += up ? 'Ө' : 'ө'; i += 1; continue; }
         if (rest.startsWith('ú') && currentLang === 'kaa') { out += up ? 'Ү' : 'ү'; i += 1; continue; }
@@ -305,7 +297,6 @@
         if (rest.startsWith('ı') && currentLang === 'kaa') { out += up ? 'Ы' : 'ы'; i += 1; continue; }
         if (rest.startsWith('w') && currentLang === 'kaa') { out += up ? 'Ў' : 'ў'; i += 1; continue; }
 
-        // Сочетания букв (ОБЩИЕ)
         if (rest.startsWith('sh')) { out += up ? 'Ш' : 'ш'; i += 2; continue; }
         if (rest.startsWith('ch')) { out += up ? 'Ч' : 'ч'; i += 2; continue; }
         if (rest.startsWith('yo')) { out += up ? 'Ё' : 'ё'; i += 2; continue; }
@@ -314,7 +305,6 @@
         if (rest.startsWith('ye')) { out += up ? 'Е' : 'е'; i += 2; continue; }
         if (rest.startsWith('ts')) { out += up ? 'Ц' : 'ц'; i += 2; continue; }
 
-        // Апостроф -> ъ
         if (orig === "'" || orig === 'ʻ' || orig === '’') { out += 'ъ'; i += 1; continue; }
 
         out += LAT_TO_CYR_BASE[orig] || orig;
@@ -411,11 +401,8 @@
     });
 
     function updateUI() {
-      // Обновляем активные кнопки
       dirBtns.forEach(b => b.classList.toggle('active', b.dataset.dir === direction));
       langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
-
-      // Меняем подсказки в зависимости от направления
       inputText.placeholder = direction === 'cyr2lat'
         ? 'Bu yerge kirillsha matn kiritiń...'
         : "Bu yerge latınsha matn kiritiń...";
